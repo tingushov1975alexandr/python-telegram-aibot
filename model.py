@@ -11,6 +11,7 @@ try:
     env = dotenv.dotenv_values(".env")
     YA_API_KEY = env["YA_API_KEY"]
     YA_FOLDER_ID = env["YA_FOLDER_ID"]
+    YA_MODEL_LLM = env["YA_MODEL_LLM"]
 except FileNotFoundError:
     raise FileNotFoundError("Файл .env не найден. Убедитесь, что он существует в корневой директории проекта.")
 except KeyError as e:
@@ -41,7 +42,7 @@ class LLMService:
                 base_url="https://llm.api.cloud.yandex.net/v1",
             )
             # Формируем путь к модели с использованием идентификатора каталога из .env
-            self.model = f"gpt://{YA_FOLDER_ID}/yandexgpt-lite"
+            self.model = f"gpt://{YA_FOLDER_ID}/{YA_MODEL_LLM}"
 
         except Exception as e:
             logger.error(f"Ошибка при авторизации модели. Проверьте настройки аккаунта и область действия ключа API. {str(e)}")
